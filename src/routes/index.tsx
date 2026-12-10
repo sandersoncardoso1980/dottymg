@@ -3,6 +3,7 @@ import { ArrowUpRight, Instagram, MapPin, Menu, X, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CinematicStory } from '@/components/dotty/cinematic-story';
+import { Gallery } from '@/components/dotty/gallery';
 import { dottyMaps } from '@/lib/dotty-story';
 
 const logo = '/dotty-logo.png'
@@ -57,6 +58,9 @@ function Index() {
           </a>
           <a href="#sabores" onClick={() => setMenuOpen(false)}>
             Nossos sabores
+          </a>
+          <a href="#galeria" onClick={() => setMenuOpen(false)}>
+            Galeria
           </a>
         </nav>
         <Button asChild variant="dottyOutline" className="header-cta">
@@ -167,11 +171,13 @@ function Index() {
           </div>
         </section>
 
+        <Gallery />
+
         <section id="visite" className="visit-section section-wrap">
           <div className="section-inner">
             <div className="section-label">
               <span className="eyebrow">A GENTE SE ENCONTRA AQUI.</span>
-              <span>04 / VISITE A DOTTY</span>
+              <span>05 / VISITE A DOTTY</span>
             </div>
             <div className="visit-body visit-glass-shell">
               <div>
