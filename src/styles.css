@@ -45,6 +45,8 @@
   --chocolate-background: oklch(0.735 0.176 59);
   --glass-surface: rgba(255, 253, 250, 0.62);
   --glass-surface-strong: rgba(255, 254, 252, 0.82);
+  --surface-solid: #fffdfa;
+  --visit-shell: linear-gradient(145deg, #fdfaf4, #fce8ea);
   --glass-border: rgba(255, 255, 255, 0.72);
   --glass-shadow:
     0 20px 50px -15px rgba(72, 26, 20, 0.12),
@@ -136,7 +138,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -144,7 +146,7 @@
   }
   .site-header {
     position: fixed;
-    top: 18px;
+    top: max(18px, env(safe-area-inset-top, 18px));
     left: 50%;
     transform: translateX(-50%);
     width: min(1240px, calc(100% - 40px));
@@ -190,8 +192,8 @@
     background: rgba(255, 255, 255, 0.72);
   }
   .brand span {
-    max-width: 96px;
-    font-size: 8.5px;
+    max-width: 118px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
     line-height: 1.55;
@@ -206,6 +208,9 @@
   }
   .main-nav a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 9px 16px;
     border-radius: 999px;
     color: var(--hero-ink);
@@ -253,7 +258,7 @@
     color: var(--hero-ink);
     border: 1px solid rgba(96, 36, 28, 0.18);
     box-shadow: 0 4px 14px rgba(96, 36, 28, 0.06);
-    min-height: 42px;
+    min-height: 44px;
     padding: 0 20px;
     font-size: 12px;
     letter-spacing: 0.02em;
@@ -268,6 +273,8 @@
   }
   .mobile-menu {
     display: none;
+    width: 44px;
+    height: 44px;
     border-radius: 999px;
   }
 /* =========================================================
@@ -479,7 +486,7 @@
     display: inline-block;
   }
   .opening-chapter p {
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.75;
     margin-bottom: 28px;
     color: #4a221c;
@@ -508,7 +515,7 @@
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     border: 1px solid rgba(255, 255, 255, 0.72);
     box-shadow: 0 10px 30px -10px rgba(72, 26, 20, 0.1);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--hero-ink);
@@ -562,7 +569,7 @@
     justify-content: space-between;
     gap: 20px;
     color: var(--muted-foreground);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
     margin-bottom: 44px;
@@ -570,7 +577,7 @@
     border-bottom: 1px solid rgba(96, 36, 28, 0.1);
   }
   .section-label .eyebrow {
-    color: var(--primary);
+    color: var(--hero-ink);
   }
   .about-section {
     position: relative;
@@ -582,9 +589,7 @@
     align-items: center;
     padding: 56px;
     border-radius: 32px;
-    background: var(--glass-surface);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    background: var(--surface-solid);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
     position: relative;
@@ -635,7 +640,7 @@
     border-radius: 50%;
   }
   .about-copy p {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
     margin-bottom: 16px;
     color: var(--muted-foreground);
@@ -646,6 +651,7 @@
     font-weight: 700;
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 10px;
     padding: 11px 20px;
     border-radius: 999px;
@@ -721,7 +727,7 @@
   }
   .flavors-heading p {
     color: var(--muted-foreground);
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.75;
     max-width: 280px;
   }
@@ -737,9 +743,7 @@
     min-height: 210px;
     padding: 30px 28px;
     border-radius: 26px;
-    background: var(--glass-surface);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    background: var(--surface-solid);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
     position: relative;
@@ -755,7 +759,7 @@
   }
   .flavor-row:hover {
     transform: translateY(-6px);
-    background: var(--glass-surface-strong);
+    background: #ffffff;
     box-shadow: var(--glass-shadow-hover);
   }
   .flavor-row-top {
@@ -773,7 +777,7 @@
     padding: 5px 12px;
     border-radius: 999px;
     background: var(--accent);
-    color: var(--primary);
+    color: var(--hero-ink);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -872,9 +876,7 @@
     align-items: center;
     padding: 48px;
     border-radius: 32px;
-    background: linear-gradient(145deg, rgba(253, 250, 244, 0.78) 0%, rgba(252, 232, 234, 0.65) 100%);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    background: var(--visit-shell);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
@@ -947,7 +949,7 @@
     background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--hero-ink);
@@ -1040,7 +1042,7 @@
     color: var(--hero-ink);
   }
   .site-footer-wrap {
-    padding: 0 5% 32px;
+    padding: 0 5% max(32px, env(safe-area-inset-bottom, 32px));
   }
   .site-footer {
     max-width: 1240px;
@@ -1051,9 +1053,7 @@
     padding: 26px 32px;
     gap: 24px;
     border-radius: 28px;
-    background: var(--glass-surface);
-    backdrop-filter: blur(20px) saturate(155%);
-    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    background: var(--surface-solid);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
   }
@@ -1074,6 +1074,7 @@
     font-size: 12.5px;
     font-weight: 700;
     align-items: center;
+    min-height: 44px;
     padding: 10px 18px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.72);
@@ -1094,8 +1095,8 @@
     color: var(--primary-foreground);
   }
   .back-top {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -1258,7 +1259,7 @@
   }
   .opening-chapter .dotty-button {
     min-height: 46px;
-    font-size: 10.5px;
+    font-size: 11px;
     padding: 0 22px;
   }
   .chapter h2 {
@@ -1270,7 +1271,7 @@
     bottom: 14px;
     gap: 12px;
     padding: 10px 14px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .story-bottom > span:first-child {
     max-width: 112px;
@@ -1324,7 +1325,7 @@
     border-radius: 28px;
   }
   .site-footer-wrap {
-    padding: 0 16px 24px;
+    padding: 0 16px max(24px, env(safe-area-inset-bottom, 24px));
   }
   .site-footer {
     padding: 22px 20px;
@@ -1361,4 +1362,154 @@
   .cinematic-story[data-ready='true'] .story-poster {
     visibility: visible;
   }
+}
+
+/* =========================================================
+   MODO ESCURO — segue prefers-color-scheme (dark-mode.md)
+   Carvão quente, nunca marrom. Contrastes verificados AA:
+   texto 14,4:1 · secundário 8,8:1 · chip 10,9:1 · botão 5,0:1
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.21 0.02 25);
+    --foreground: oklch(0.93 0.01 85);
+    --card: oklch(0.26 0.02 28);
+    --popover: oklch(0.26 0.02 28);
+    --secondary: oklch(0.26 0.02 25);
+    --muted: oklch(0.24 0.015 25);
+    --muted-foreground: oklch(0.78 0.02 30);
+    --accent: oklch(0.32 0.06 28);
+    --border: oklch(0.34 0.02 25);
+    --input: oklch(0.34 0.02 25);
+    --ring: oklch(0.72 0.19 28);
+    --hero-ink: oklch(0.94 0.01 85);
+    --milk-background: oklch(0.25 0.015 80);
+    --cinema-background: oklch(0.21 0.02 25);
+    --surface-solid: oklch(0.26 0.02 28);
+    --visit-shell: linear-gradient(145deg, oklch(0.26 0.02 28), oklch(0.28 0.04 28));
+    --glass-surface: rgba(33, 21, 20, 0.62);
+    --glass-surface-strong: rgba(33, 21, 20, 0.82);
+    --glass-border: rgba(238, 235, 228, 0.14);
+    --glass-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+    --glass-shadow-hover: 0 26px 52px -14px rgba(0, 0, 0, 0.6);
+  }
+  body {
+    background-image:
+      radial-gradient(680px 680px at 8% -10%, rgba(204, 48, 56, 0.16) 0%, transparent 60%),
+      radial-gradient(560px 560px at 92% 0%, rgba(220, 27, 28, 0.1) 0%, transparent 60%);
+  }
+  .site-header {
+    background: rgba(33, 21, 20, 0.62);
+    box-shadow:
+      0 14px 36px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+  .site-header:hover { background: rgba(33, 21, 20, 0.78); }
+  @media (max-width: 1050px) {
+    .main-nav { background: rgba(33, 21, 20, 0.94); }
+  }
+  .main-nav a:hover { background: rgba(255, 255, 255, 0.08); }
+  .dotty-button-outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(238, 235, 228, 0.2);
+  }
+  .chapter-glass-card {
+    background: rgba(33, 21, 20, 0.56);
+    border-color: rgba(238, 235, 228, 0.16);
+  }
+  .chapter-pill {
+    background: rgba(33, 21, 20, 0.62);
+    border-color: rgba(238, 235, 228, 0.2);
+  }
+  .story-bottom {
+    background: rgba(33, 21, 20, 0.58);
+    border-color: rgba(238, 235, 228, 0.18);
+  }
+  .story-chapter {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--ring);
+  }
+  .section-label { border-bottom-color: rgba(238, 235, 228, 0.14); }
+  .about-logo-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(238, 235, 228, 0.16);
+  }
+  .text-link {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(204, 48, 56, 0.35);
+  }
+  .flavor-row::after {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, transparent 55%, rgba(204, 48, 56, 0.1) 100%);
+  }
+  .flavor-arrow-badge { background: rgba(255, 255, 255, 0.08); }
+  .gallery-item figcaption {
+    background: rgba(33, 21, 20, 0.72);
+    border-color: rgba(238, 235, 228, 0.2);
+  }
+  .address {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(238, 235, 228, 0.14);
+  }
+  .address-icon { color: var(--ring); }
+  .map-container {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(238, 235, 228, 0.16);
+  }
+  .map-caption { background: rgba(33, 21, 20, 0.82); }
+  .footer-instagram,
+  .back-top {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(238, 235, 228, 0.14);
+  }
+  .footer-instagram svg,
+  .story-scroll svg { color: var(--ring); }
+  .opening-chapter p { color: var(--foreground); }
+  .opening-chapter h1 span,
+  .about-body h2 span,
+  .visit-body h2 span { color: var(--ring); }
+}
+
+/* =========================================================
+   TRANSPARÊNCIA REDUZIDA — vidro vira superfície opaca
+   (liquid-glass.md › Review checklist, item 5)
+   ========================================================= */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .chapter-glass-card,
+  .chapter-pill,
+  .story-bottom,
+  .gallery-item figcaption,
+  .text-link,
+  .map-caption,
+  .dotty-button-outline,
+  .skip-link,
+  .main-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .site-header { background: var(--background); }
+  .chapter-glass-card,
+  .chapter-pill,
+  .story-bottom,
+  .gallery-item figcaption,
+  .text-link,
+  .map-caption,
+  .dotty-button-outline,
+  .skip-link,
+  .main-nav.is-open { background: var(--surface-solid); }
+}
+
+/* =========================================================
+   CONTRASTE AUMENTADO — bordas mais fortes
+   ========================================================= */
+@media (prefers-contrast: more) {
+  .about-glass-panel,
+  .flavor-row,
+  .visit-glass-shell,
+  .site-footer,
+  .chapter-glass-card,
+  .map-container { border-color: var(--foreground); }
+  .text-link,
+  .chapter-pill,
+  .gallery-item figcaption { border-width: 2px; }
 }
