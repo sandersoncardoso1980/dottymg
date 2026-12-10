@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the requested one-page experience at `/`, with same-page anchors for its explicitly requested sections; preserve a single scroll narrative.
+- Keep media in Lovable asset pointers and the original mark in a small local favicon; avoid committing binary media.
+- Isolate GSAP ScrollTrigger and video seeking in the cinematic component, with pure progress helpers tested separately; this avoids page-wide rerenders during scrolling.
