@@ -31,6 +31,6 @@ use the editor.
 
 ## Application architecture
 - Keep the requested one-page experience at `/`, with same-page anchors for its explicitly requested sections; preserve a single scroll narrative.
-- Keep media in Lovable asset pointers and the original mark in a small local favicon; avoid committing binary media.
+- The scroll video (`public/dotty-experience.mp4`, 4s, keyframe every 4 frames for smooth scrubbing) and its first/last-frame JPG posters live in `public/`; other media stays in Lovable asset pointers.
 - Isolate GSAP ScrollTrigger and video seeking in the cinematic component, with pure progress helpers tested separately; this avoids page-wide rerenders during scrolling.
 - Derive the cinematic background from offline samples of the supplied video and update its semantic CSS token after each completed seek; this keeps color changes aligned with the displayed frame in both scroll directions without canvas cross-origin reads.
