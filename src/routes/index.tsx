@@ -1,10 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowUpRight, ArrowDown, Instagram, MapPin, Menu, X, Heart } from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin, Menu, X, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CinematicStory } from '@/components/dotty/cinematic-story';
 import logo from '@/assets/dotty-logo.png.asset.json';
-import cone from '@/assets/dotty-cone.jpg.asset.json';
 import { dottyMaps } from '@/lib/dotty-story';
 
 export const Route = createFileRoute('/')({
@@ -38,18 +37,6 @@ function Index() {
       <Button variant="ghost" size="icon" className="mobile-menu" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </header>
     <main id="conteudo">
-      <section id="inicio" className="hero">
-        <img className="hero-image" src={cone.url} alt="Casquinha de sorvete cremoso na sequência cinematográfica Dotty" fetchPriority="high" />
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="tiny-dot" /> ENTRE RIOS DE MINAS, MG</span>
-          <h1>A felicidade<br />tem <span>sabor.</span></h1>
-          <p>Seu momento mais cremoso começa aqui.<br />E tem um nome: Dotty.</p>
-          <Button asChild variant="dotty"><a href="#visite">QUERO EXPERIMENTAR <ArrowUpRight /></a></Button>
-        </div>
-        <div className="hero-seal"><Heart strokeWidth={1.4} /><span>O sabor da<br /><strong>felicidade.</strong></span></div>
-        <div className="hero-bottom"><a href="#experiencia" className="scroll-link"><span className="scroll-icon"><ArrowDown /></span><span>UM POUCO DE MAGIA.<br /><strong>CONTINUE A DESCOBRIR.</strong></span></a><p>Produzidos por nós.<br /><strong>Com amor e qualidade.</strong></p><span className="hero-index">01 / DOTTY</span></div>
-      </section>
-      <div className="experience-intro"><span className="eyebrow">O SABOR ESTÁ NOS DETALHES</span><p>Um instante de pausa.<br /><span>Um mundo de sensações.</span></p><ArrowDown /></div>
       <CinematicStory />
       <section id="dotty" className="about-section section-wrap">
         <div className="section-label"><span className="eyebrow">OLÁ, SOMOS A DOTTY.</span><span>02 / A NOSSA MARCA</span></div>

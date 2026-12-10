@@ -33,3 +33,4 @@ use the editor.
 - Keep the requested one-page experience at `/`, with same-page anchors for its explicitly requested sections; preserve a single scroll narrative.
 - Keep media in Lovable asset pointers and the original mark in a small local favicon; avoid committing binary media.
 - Isolate GSAP ScrollTrigger and video seeking in the cinematic component, with pure progress helpers tested separately; this avoids page-wide rerenders during scrolling.
+- Derive the cinematic background from offline samples of the supplied video and update its semantic CSS token after each completed seek; this keeps color changes aligned with the displayed frame in both scroll directions without canvas cross-origin reads.

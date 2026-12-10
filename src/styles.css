@@ -39,6 +39,8 @@
   --hero-background: oklch(0.791 0.158 76);
   --hero-ink: oklch(0.39 0.13 24);
   --milk-background: oklch(0.925 0.008 94);
+  --cinema-background: oklch(0.918 0.004 177);
+  --media-edge-mask: linear-gradient(to right, transparent, var(--primary-foreground) 10%, var(--primary-foreground) 90%, transparent);
   --ice-background: oklch(0.782 0.157 76);
   --chocolate-background: oklch(0.735 0.176 59);
   --inverse-border: oklch(1 0 0 / 25%);
@@ -92,20 +94,25 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: 0; }
 .experience-intro p span { color: var(--muted-foreground); }
 .experience-intro > svg { width: 21px; color: var(--primary); }
 .cinematic-story { height: 340svh; position: relative; --story-progress: 0; }
-.cinematic-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--milk-background); transition: background .7s ease; }
-.cinematic-story[data-stage='1'] .cinematic-pin { background: var(--ice-background); }
-.cinematic-story[data-stage='2'] .cinematic-pin { background: var(--chocolate-background); }
+.cinematic-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--cinema-background); }
+.story-start-anchor { position: absolute; top: 0; }
 .story-top { position: absolute; top: 35px; left: 5%; right: 5%; display: flex; justify-content: space-between; z-index: 2; font-size: 9px; font-weight: 600; }
 .story-visual { position: absolute; width: 100%; height: 100%; inset: 0; }
-.story-video, .story-poster { position: absolute; width: 58%; height: 100%; right: 1%; object-fit: contain; mix-blend-mode: multiply; }
+.story-video, .story-poster { position: absolute; width: 58%; height: 100%; right: 1%; object-fit: contain; mask-image: var(--media-edge-mask); }
 .story-video { opacity: 0; }
 .cinematic-story[data-ready='true'] .story-video { opacity: 1; }
 .cinematic-story[data-ready='true'] .story-poster { visibility: hidden; }
-.chapter-copy { position: absolute; top: 40%; left: 8%; width: 34%; z-index: 2; }
+.chapter-copy { position: absolute; top: 29%; left: 8%; width: 43%; z-index: 2; }
 .chapter { position: absolute; top: 0; opacity: 0; transform: translateY(15px); transition: opacity .5s, transform .5s; pointer-events: none; }
 .chapter h2 { font-size: 43px; font-weight: 700; line-height: 1.23; margin-top: 20px; }
 .chapter .eyebrow { color: var(--hero-ink); }
-.cinematic-story[data-stage='0'] .chapter-0,.cinematic-story[data-stage='1'] .chapter-1,.cinematic-story[data-stage='2'] .chapter-2 { opacity: 1; transform: translateY(0); }
+.opening-chapter h1 { font-size: 76px; font-weight: 800; line-height: 1.08; margin: 23px 0; color: var(--hero-ink); }
+.opening-chapter h1 span { color: var(--primary); }
+.opening-chapter p { font-size: 14px; line-height: 1.8; margin-bottom: 26px; }
+.story-scroll { display: flex; align-items: center; gap: 10px; }
+.story-scroll svg { width: 15px; height: 15px; }
+.chapter { pointer-events: none; }
+.cinematic-story[data-stage='0'] .chapter-0,.cinematic-story[data-stage='1'] .chapter-1,.cinematic-story[data-stage='2'] .chapter-2 { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .story-bottom { position: absolute; bottom: 30px; left: 5%; right: 5%; display: flex; align-items: center; gap: 35px; font-size: 8px; z-index: 2; }
 .story-track { flex: 1; height: 2px; background: color-mix(in oklch,var(--foreground) 18%,transparent); }
 .story-track div { height: 100%; width: 100%; background: var(--foreground); transform: scaleX(var(--story-progress)); transform-origin: left; }
@@ -199,8 +206,11 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: 0; }
   .cinematic-story { height: 270svh; }
   .story-top { top: 24px; left: 7%; right: 7%; font-size: 7px; gap: 20px; }
   .story-top span:last-child { max-width: 100px; text-align: right; }
-  .story-video, .story-poster { width: 100%; height: 72%; right: 0; top: 19%; }
-  .chapter-copy { top: 9%; left: 7%; width: 84%; }
+  .story-video, .story-poster { width: 100%; height: 52%; right: 0; top: auto; bottom: 6%; }
+  .chapter-copy { top: 14%; left: 7%; width: 86%; }
+  .opening-chapter h1 { font-size: 46px; margin: 16px 0; }
+  .opening-chapter p { font-size: 12px; margin-bottom: 16px; }
+  .opening-chapter .dotty-button { min-height: 44px; font-size: 10px; padding: 0 18px; }
   .chapter .eyebrow { font-size: 8px; }
   .chapter h2 { font-size: 27px; line-height: 1.18; margin-top: 10px; max-width: 330px; }
   .story-bottom { left: 7%; right: 7%; bottom: 22px; gap: 16px; font-size: 6px; }

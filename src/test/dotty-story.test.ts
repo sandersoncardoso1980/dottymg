@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { dottyAddress, dottyMaps, storyStage, videoTimeForProgress } from '@/lib/dotty-story';
+import { dottyAddress, dottyMaps, storyStage, videoTimeForProgress, videoBackgroundAtTime } from '@/lib/dotty-story';
 describe('Dotty scroll experience', () => {
+  it('matches the actual video background and reverses its colors with the video', () => {
+    expect(videoBackgroundAtTime(0)).toBe('rgb(225 229 228)');
+    expect(videoBackgroundAtTime(5)).toBe('rgb(199 147 62)');
+    expect(videoBackgroundAtTime(9.9)).toBe('rgb(213 108 33)');
+    expect(videoBackgroundAtTime(0)).toBe('rgb(225 229 228)');
+  });
   it('advances and reverses video time with scroll position', () => {
     expect(videoTimeForProgress(0, 10)).toBe(0);
     expect(videoTimeForProgress(0.8, 10)).toBeCloseTo(7.96);
