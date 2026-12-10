@@ -1,12 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowUpRight, Instagram, MapPin, Menu, X, Heart } from 'lucide-react';
+import { ArrowUpRight, Heart, IceCreamCone, Instagram, MapPin, Menu, Popsicle, Snowflake, X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CinematicStory } from '@/components/dotty/cinematic-story';
 import { Gallery } from '@/components/dotty/gallery';
 import { dottyMaps } from '@/lib/dotty-story';
 
-const logo = '/dotty-logo.png'
+const logo = '/dotty-logo.png';
+
+const categories = [
+  { name: 'Sorvetes', Icon: IceCreamCone },
+  { name: 'Picolés', Icon: Popsicle },
+  { name: 'Geladinhos', Icon: Snowflake },
+];
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -33,7 +39,11 @@ function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a className={`brand ${footer ? 'brand-footer' : ''}`} href="#inicio" aria-label="Dotty — início">
       <img src={logo} alt="Dotty" />
-      <span>SORVETERIA & LANCHONETE</span>
+      <span>
+        Sorveteria &amp;
+        <br />
+        Lanchonete
+      </span>
     </a>
   );
 }
@@ -84,21 +94,17 @@ function Index() {
         <CinematicStory />
 
         <section id="dotty" className="about-section section-wrap">
-          <div className="section-inner">
-            <div className="section-label">
-              <span className="eyebrow">OLÁ, SOMOS A DOTTY.</span>
-              <span>02 / A NOSSA MARCA</span>
-            </div>
-            <div className="about-body about-glass-panel">
+          <div className="section-inner about-grid">
+            <div className="about-body">
+              <div className="section-label">
+                <span className="eyebrow">Olá, somos a Dotty.</span>
+              </div>
               <h2>
                 Pequenos momentos.
                 <br />
                 <span>Uma felicidade enorme.</span>
               </h2>
               <div className="about-copy">
-                <div className="about-logo-badge">
-                  <img src={logo} alt="Logotipo oficial Dotty" loading="lazy" />
-                </div>
                 <p>
                   Tem dias que pedem uma pausa. Um encontro, uma conversa e aquele sorvete que deixa o momento ainda
                   melhor.
@@ -114,26 +120,32 @@ function Index() {
                 </a>
               </div>
             </div>
+            <figure className="about-photo">
+              <img
+                src="/dotty-interior.jpeg"
+                alt="Salão da Dotty, com mesas e cadeiras de madeira e luz natural entrando pelas janelas"
+                width={855}
+                height={1184}
+                loading="lazy"
+              />
+            </figure>
           </div>
         </section>
 
         <div className="brand-ribbon-wrap">
           <div className="brand-ribbon" aria-label="Produzidos por nós, com amor e qualidade">
             <span>COM AMOR</span>
-            <Heart />
+            <Heart aria-hidden="true" />
             <span>COM QUALIDADE</span>
-            <Heart />
+            <Heart aria-hidden="true" />
             <span>COM SABOR</span>
-            <Heart />
-            <span>COM AMOR</span>
           </div>
         </div>
 
         <section id="sabores" className="flavors-section section-wrap">
           <div className="section-inner">
             <div className="section-label">
-              <span className="eyebrow">QUAL É O SEU MOMENTO?</span>
-              <span>03 / PARA EXPERIMENTAR</span>
+              <span className="eyebrow">Qual é o seu momento?</span>
             </div>
             <div className="flavors-heading">
               <h2>
@@ -147,27 +159,23 @@ function Index() {
                 Conheça as opções na nossa loja.
               </p>
             </div>
-            <div className="flavor-list">
-              {['Sorvetes', 'Picolés', 'Geladinhos'].map((name, i) => (
-                <a href="#visite" className="flavor-row" key={name}>
-                  <div className="flavor-row-top">
-                    <span className="flavor-number">0{i + 1}</span>
-                    <span className="flavor-arrow-badge">
-                      <ArrowUpRight />
-                    </span>
-                  </div>
+            <div className="flavor-list" role="list">
+              {categories.map(({ name, Icon }) => (
+                <div className="flavor-card" role="listitem" key={name}>
+                  <span className="flavor-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
                   <h3>{name}</h3>
-                </a>
+                </div>
               ))}
             </div>
-            <a
-              className="text-link flavor-instagram"
-              href="https://www.instagram.com/dotty_mg/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Instagram /> Mais da Dotty no Instagram <ArrowUpRight />
-            </a>
+            <div className="flavors-actions">
+              <Button asChild variant="dotty">
+                <a href="#visite">
+                  Visite a Dotty <ArrowUpRight />
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -176,31 +184,32 @@ function Index() {
         <section id="visite" className="visit-section section-wrap">
           <div className="section-inner">
             <div className="section-label">
-              <span className="eyebrow">A GENTE SE ENCONTRA AQUI.</span>
-              <span>05 / VISITE A DOTTY</span>
+              <span className="eyebrow">A gente se encontra aqui.</span>
             </div>
-            <div className="visit-body visit-glass-shell">
+            <div className="visit-body">
               <div>
                 <h2>
                   Seu próximo
                   <br />
-                  momento <span>Dotty.</span>
+                  momento Dotty.
                 </h2>
-                <div className="address">
-                  <div className="address-icon">
-                    <MapPin />
+                <div className="visit-actions">
+                  <div className="address">
+                    <div className="address-icon">
+                      <MapPin aria-hidden="true" />
+                    </div>
+                    <p>
+                      Rua Aurélio Ribeiro, 279
+                      <br />
+                      <span>Entre Rios de Minas · MG</span>
+                    </p>
                   </div>
-                  <p>
-                    Rua Aurélio Ribeiro, 279
-                    <br />
-                    <span>Entre Rios de Minas · MG</span>
-                  </p>
+                  <Button asChild variant="dotty">
+                    <a href={dottyMaps} target="_blank" rel="noopener noreferrer">
+                      Ver como chegar <ArrowUpRight />
+                    </a>
+                  </Button>
                 </div>
-                <Button asChild variant="dotty">
-                  <a href={dottyMaps} target="_blank" rel="noopener noreferrer">
-                    COMO CHEGAR <ArrowUpRight />
-                  </a>
-                </Button>
               </div>
               <div className="map-container">
                 <iframe
@@ -213,9 +222,9 @@ function Index() {
                 />
                 <a href={dottyMaps} target="_blank" rel="noopener noreferrer" className="map-caption">
                   <span>
-                    <MapPin /> DOTTY · ENTRE RIOS DE MINAS
+                    <MapPin aria-hidden="true" /> Dotty · Entre Rios de Minas
                   </span>
-                  <ArrowUpRight />
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -224,7 +233,7 @@ function Index() {
 
         <div className="final-cta-wrap">
           <section className="final-cta">
-            <span className="eyebrow">SEMPRE CABE UM MOMENTO DE FELICIDADE.</span>
+            <span className="eyebrow">Sempre cabe um momento de felicidade.</span>
             <h2>
               Seu próximo sorvete
               <br />
@@ -232,7 +241,7 @@ function Index() {
             </h2>
             <Button asChild variant="dotty">
               <a href="#visite">
-                ENCONTRE A DOTTY <ArrowUpRight />
+                Encontre a Dotty <ArrowUpRight />
               </a>
             </Button>
           </section>
@@ -253,10 +262,10 @@ function Index() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Instagram /> @dotty_mg <ArrowUpRight />
+            <Instagram aria-hidden="true" /> @dotty_mg <ArrowUpRight aria-hidden="true" />
           </a>
           <a className="back-top" href="#inicio" aria-label="Voltar ao início">
-            <ArrowUpRight />
+            <ArrowUpRight aria-hidden="true" />
           </a>
         </footer>
       </div>

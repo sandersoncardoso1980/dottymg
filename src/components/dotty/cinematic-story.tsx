@@ -85,7 +85,6 @@ export function CinematicStory() {
     <section ref={section} id="inicio" className="cinematic-story" data-stage="0" aria-label="A experiência Dotty">
       <span id="experiencia" className="story-start-anchor" />
       <div className="cinematic-pin">
-        <div className="cinema-atmosphere" aria-hidden="true" />
         <div className="story-visual">
           <img
             className="story-poster"
@@ -110,7 +109,7 @@ export function CinematicStory() {
           <div className="chapter chapter-0 opening-chapter">
             <span className="eyebrow chapter-pill">
               <span className="chapter-pill-dot" />
-              ENTRE RIOS DE MINAS, MG
+              Entre Rios de Minas · MG
             </span>
             <h1>
               A felicidade
@@ -123,30 +122,28 @@ export function CinematicStory() {
             </p>
             <Button asChild variant="dotty">
               <a href="#visite">
-                QUERO EXPERIMENTAR <ArrowUpRight />
+                Quero experimentar <ArrowUpRight />
               </a>
             </Button>
           </div>
           {chapters.slice(1).map((chapter, index) => (
             <div className={`chapter chapter-${index + 1}`} key={chapter.number}>
-              <div className="chapter-glass-card">
-                <span className="eyebrow chapter-pill">
-                  <span className="chapter-pill-dot" />
-                  {chapter.number} / {chapter.label}
-                </span>
-                <h2>{chapter.title}</h2>
-              </div>
+              <span className="eyebrow chapter-pill">
+                <span className="chapter-pill-dot" />
+                {chapter.label}
+              </span>
+              <h2>{chapter.title}</h2>
             </div>
           ))}
         </div>
         <div className="story-bottom">
           <span className="story-scroll">
-            <ArrowDown /> CONTINUE A DESCOBRIR
+            <ArrowDown aria-hidden="true" /> Continue a descobrir
           </span>
           <div className="story-track">
             <div />
           </div>
-          <span className="story-chapter">0{activeStage + 1} — 03</span>
+          <span className="story-chapter">{activeStage + 1} de 3</span>
         </div>
       </div>
     </section>

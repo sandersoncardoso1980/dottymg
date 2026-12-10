@@ -5,8 +5,7 @@ export function Gallery() {
     <section id="galeria" className="gallery-section section-wrap">
       <div className="section-inner">
         <div className="section-label">
-          <span className="eyebrow">MOMENTOS DOTTY.</span>
-          <span>04 / GALERIA</span>
+          <span className="eyebrow">Momentos Dotty.</span>
         </div>
         <div className="flavors-heading">
           <h2>
