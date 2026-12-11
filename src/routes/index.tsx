@@ -77,7 +77,7 @@ function Index() {
             Galeria
           </a>
         </nav>
-        <Button asChild variant="dottyOutline" className="header-cta">
+        <Button asChild variant="dotty" className="header-cta">
           <a href="#visite">
             Visite a Dotty <ArrowUpRight />
           </a>

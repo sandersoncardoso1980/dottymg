@@ -105,6 +105,7 @@ export function CinematicStory() {
             />
           )}
         </div>
+        <div className="story-wash" aria-hidden="true" />
         <div className="chapter-copy">
           <div className="chapter chapter-0 opening-chapter">
             <span className="eyebrow chapter-pill">
@@ -116,10 +117,7 @@ export function CinematicStory() {
               <br />
               tem <span>sabor.</span>
             </h1>
-            <p>
-              Seu momento mais cremoso começa aqui.
-              <br />E tem um nome: Dotty.
-            </p>
+            <p>Seu momento mais cremoso começa aqui. E tem um nome: Dotty.</p>
             <Button asChild variant="dotty">
               <a href="#visite">
                 Quero experimentar <ArrowUpRight />
@@ -138,7 +136,7 @@ export function CinematicStory() {
         </div>
         <div className="story-bottom">
           <span className="story-scroll">
-            <ArrowDown aria-hidden="true" /> Continue a descobrir
+            <ArrowDown aria-hidden="true" /> <span>Continue a descobrir</span>
           </span>
           <div className="story-track">
             <div />
