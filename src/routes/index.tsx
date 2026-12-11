@@ -159,6 +159,16 @@ function Index() {
                   Escolha sua próxima pausa. Conheça as opções na nossa loja.
                 </p>
                 <p className="chapter-note">Imagens ilustrativas.</p>
+                <ul className="flavor-list" aria-label="Opções da Dotty">
+                  {categories.map(({ name, Icon }, i) => (
+                    <li key={name} className={i === activeIndex ? 'is-active' : undefined}>
+                      <span className="flavor-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                      {name}
+                    </li>
+                  ))}
+                </ul>
                 <div className="chapter-card-actions">
                   <Button asChild variant="dotty">
                     <a href="#visite">
@@ -167,16 +177,6 @@ function Index() {
                   </Button>
                 </div>
               </div>
-              <ul className="flavor-list" aria-label="Opções da Dotty">
-                {categories.map(({ name, Icon }, i) => (
-                  <li key={name} className={i === activeIndex ? 'is-active' : undefined}>
-                    <span className="flavor-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    {name}
-                  </li>
-                ))}
-              </ul>
               <div className="chapter-side">
                 <a
                   className="text-link"

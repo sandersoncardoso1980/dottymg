@@ -574,15 +574,19 @@
   }
 }
 
-/* Herói em retrato (tratamento aprovado na prévia): sem cover em tela
-   cheia, que cortava as bolas/taça e deixava faixa vazia. O vídeo ocupa
-   uma faixa própria 16/9 logo abaixo do header, com o quadro inteiro;
-   o fundo sincronizado da seção funde a faixa sem emenda e um véu creme
-   gradual abaixo dela recebe o texto das 3 fases. */
+/* Herói em retrato (tratamento aprovado na prévia): faixa alta logo
+   abaixo do header (perto de 1/1 nos celulares altos), vídeo em cover
+   com o corte centrado na taça — bolas, taça inteira com base e
+   canudinho grandes, sem corte lateral. O fundo sincronizado da seção
+   funde a faixa sem emenda; abaixo dela, um véu creme gradual recebe o
+   texto das 3 fases, legível inclusive sobre o laranja final. A altura
+   da faixa é limitada pela altura da tela para o texto sempre caber
+   entre a faixa e o rodapé. */
 @media (max-width: 900px) and (orientation: portrait) {
   .cinematic-pin {
     /* Header de 72px a partir de max(18px, safe-area): 8px de respiro. */
     --story-band-top: max(98px, calc(80px + env(safe-area-inset-top, 0px)));
+    --story-band-h: min(112vw, 47svh);
   }
   .story-visual {
     top: var(--story-band-top);
@@ -590,35 +594,33 @@
     left: 0;
     right: 0;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: var(--story-band-h);
   }
   .story-video,
   .story-poster {
-    object-fit: contain;
-    object-position: 50% 50%;
+    object-fit: cover;
+    object-position: 52% 50%;
   }
-  /* Véus só abaixo da faixa: junto ao vídeo aparece a cor sincronizada;
-     onde o texto fica, clareia para creme. */
+  /* Véus começam no fim da faixa e clareiam para creme onde o texto fica. */
   .story-wash,
   .story-wash-final {
-    top: calc(var(--story-band-top) + 56.25vw - 1px);
+    top: calc(var(--story-band-top) + var(--story-band-h) - 40px);
   }
   .story-wash {
     background: linear-gradient(
       to bottom,
       transparent 0,
-      rgba(253, 244, 222, 0.55) 20%,
-      rgba(253, 244, 222, 0.93) 46%,
-      rgba(253, 244, 222, 0.98) 100%
+      rgba(253, 244, 222, 0.5) 56px,
+      rgba(253, 244, 222, 0.94) 120px,
+      rgba(253, 244, 222, 0.98) 190px
     );
   }
   .story-wash-final {
     background: linear-gradient(
       to bottom,
-      rgba(253, 243, 228, 0.3) 0,
-      rgba(253, 243, 228, 0.9) 32%,
-      rgba(253, 243, 228, 0.99) 62%
+      rgba(253, 243, 228, 0.25) 0,
+      rgba(253, 243, 228, 0.88) 84px,
+      rgba(253, 243, 228, 0.99) 150px
     );
   }
   .cinematic-story[data-stage='1'] .story-wash-final {
@@ -627,9 +629,11 @@
   .cinematic-story[data-stage='2'] .story-wash-final {
     opacity: 1;
   }
-  .chapter-copy {
-    top: calc(var(--story-band-top) + 56.25vw + 8px);
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  /* Especificidade maior para o right não ser sobrescrito pelo bloco
+     responsivo de max-width: 700px, que vem depois no arquivo. */
+  .cinematic-pin .chapter-copy {
+    top: calc(var(--story-band-top) + var(--story-band-h) + 2px);
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     transform: none;
     left: clamp(20px, 6vw, 64px);
     right: 84px;
@@ -638,20 +642,43 @@
     align-items: center;
   }
   .opening-chapter h1 {
-    font-size: clamp(40px, min(12vw, 6.4svh), 54px);
+    font-size: clamp(38px, min(11.5vw, 5.6svh), 54px);
+    margin: 14px 0 12px;
     text-wrap: balance;
   }
   .chapter h2 {
-    font-size: clamp(34px, min(10vw, 5.8svh), 46px);
+    font-size: clamp(32px, min(9.5vw, 5.2svh), 46px);
     text-wrap: balance;
   }
   .opening-chapter p {
-    font-size: 17px;
+    font-size: 16.5px;
+    margin-bottom: 20px;
   }
   /* Rodapé livre do trilho de capítulos. */
   .story-bottom {
     left: clamp(20px, 6vw, 64px);
     right: 84px;
+  }
+}
+/* Retrato em tela baixa: faixa e texto encolhem juntos, sem sobreposição */
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 700px) {
+  .cinematic-pin {
+    --story-band-h: min(104vw, 40svh);
+  }
+  .chapter .eyebrow {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  .opening-chapter h1 {
+    font-size: clamp(32px, 10vw, 40px);
+    margin: 10px 0 8px;
+  }
+  .chapter h2 {
+    font-size: clamp(28px, 8.5vw, 36px);
+  }
+  .opening-chapter p {
+    font-size: 15.5px;
+    margin-bottom: 14px;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -1180,16 +1207,18 @@ html.splash-loading {
   top: calc(128px + env(safe-area-inset-top, 0px));
   max-width: 520px;
 }
-
-/* Sabores: nomes grandes sincronizados ao crossfade */
+/* Sabores: o painel é o contêiner dos itens (como na prévia aprovada) —
+   título, texto e a lista dos três sabores vivem dentro dele, sempre
+   visíveis por cima do vidro, sem sobreposição. Fundo um pouco mais
+   fechado que o token para a lista ler bem sobre qualquer foto. */
+.scroll-chapter--sabores .chapter-card--head {
+  background: rgba(33, 21, 20, 0.64);
+}
 .flavor-list {
-  position: absolute;
-  z-index: 5;
-  left: clamp(20px, 5vw, 64px);
-  bottom: calc(8svh + env(safe-area-inset-bottom, 0px));
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 22px 0 0;
+  padding: 20px 0 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--on-photo);
 }
 .flavor-list li {
@@ -1198,11 +1227,10 @@ html.splash-loading {
   gap: 18px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(34px, 5.6vw, 62px);
-  line-height: 1.14;
+  font-size: clamp(28px, 4.6vw, 48px);
+  line-height: 1.18;
   letter-spacing: -0.02em;
-  opacity: 0.38;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.4);
+  opacity: 0.55;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .flavor-list li.is-active {
@@ -1247,6 +1275,30 @@ html.splash-loading {
 }
 .chapter-side .text-link:hover {
   background: rgba(33, 21, 20, 0.72);
+}
+/* Sabores em tela baixa: painel compacto, sem estourar a altura do capítulo */
+@media (max-height: 700px) {
+  .scroll-chapter--sabores .chapter-card--head {
+    top: calc(96px + env(safe-area-inset-top, 0px));
+    padding: 20px 24px;
+  }
+  .scroll-chapter--sabores .chapter-card h2 {
+    font-size: 30px;
+    margin: 8px 0;
+  }
+  .scroll-chapter--sabores .chapter-card p {
+    font-size: 15px;
+  }
+  .flavor-list {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .flavor-list li {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  .scroll-chapter--sabores .chapter-card-actions {
+    margin-top: 16px;
+  }
 }
 
 /* Galeria: legenda grande + pontinhos da foto ativa */
@@ -1437,12 +1489,15 @@ html.splash-loading {
     bottom: calc(6svh + env(safe-area-inset-bottom, 0px));
   }
   .flavor-list {
-    left: 20px;
-    bottom: calc(6svh + env(safe-area-inset-bottom, 0px));
+    margin-top: 16px;
+    padding-top: 14px;
   }
   .flavor-list li {
-    font-size: 34px;
-    gap: 14px;
+    font-size: clamp(28px, 7.8vw, 34px);
+    gap: 12px;
+  }
+  .flavor-list li.is-active {
+    transform: translateX(6px);
   }
   .flavor-icon {
     width: 44px;
