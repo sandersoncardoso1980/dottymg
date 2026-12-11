@@ -37,7 +37,7 @@
   --muted-foreground: oklch(0.46 0.04 26);
   --accent: oklch(0.955 0.026 30);
   --border: oklch(0.88 0.022 45);
-  --cinema-background: rgb(224 205 165);
+  --cinema-background: rgb(220 218 212);
   --radius: 16px;
 
   /* Tokens de design (contraste conferido com scripts/contrast.mjs da skill apple-design) */
@@ -361,8 +361,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Assunto (tigela, leite e casquinha) no centro do quadro;
-     45% na vertical preserva a tigela em telas mais largas que 16:9. */
+  /* Assunto (bolas, taça e calda) no centro do quadro;
+     45% na vertical preserva a taça em telas mais largas que 16:9. */
   object-position: 50% 45%;
 }
 .story-video {
@@ -387,6 +387,16 @@
     radial-gradient(ellipse 72% 62% at 20% 55%, rgba(253, 250, 243, 0.58), transparent 70%),
     linear-gradient(to right, rgba(253, 250, 243, 0.34), transparent 58%),
     linear-gradient(to top, rgba(60, 34, 14, 0.28), transparent 34%);
+}
+/* Véu reforçado do retrato quando o fundo do vídeo chega ao laranja;
+   no desktop o wash acima já resolve e este fica invisível. */
+.story-wash-final {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 .chapter-copy {
   position: absolute;
@@ -561,6 +571,93 @@
   }
   .story-scroll span {
     display: none;
+  }
+}
+
+/* Herói em retrato (tratamento aprovado na prévia): sem cover em tela
+   cheia, que cortava as bolas/taça e deixava faixa vazia. O vídeo ocupa
+   uma faixa própria 16/9 logo abaixo do header, com o quadro inteiro;
+   o fundo sincronizado da seção funde a faixa sem emenda e um véu creme
+   gradual abaixo dela recebe o texto das 3 fases. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .cinematic-pin {
+    /* Header de 72px a partir de max(18px, safe-area): 8px de respiro. */
+    --story-band-top: max(98px, calc(80px + env(safe-area-inset-top, 0px)));
+  }
+  .story-visual {
+    top: var(--story-band-top);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .story-video,
+  .story-poster {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  /* Véus só abaixo da faixa: junto ao vídeo aparece a cor sincronizada;
+     onde o texto fica, clareia para creme. */
+  .story-wash,
+  .story-wash-final {
+    top: calc(var(--story-band-top) + 56.25vw - 1px);
+  }
+  .story-wash {
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(253, 244, 222, 0.55) 20%,
+      rgba(253, 244, 222, 0.93) 46%,
+      rgba(253, 244, 222, 0.98) 100%
+    );
+  }
+  .story-wash-final {
+    background: linear-gradient(
+      to bottom,
+      rgba(253, 243, 228, 0.3) 0,
+      rgba(253, 243, 228, 0.9) 32%,
+      rgba(253, 243, 228, 0.99) 62%
+    );
+  }
+  .cinematic-story[data-stage='1'] .story-wash-final {
+    opacity: 0.45;
+  }
+  .cinematic-story[data-stage='2'] .story-wash-final {
+    opacity: 1;
+  }
+  .chapter-copy {
+    top: calc(var(--story-band-top) + 56.25vw + 8px);
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    left: clamp(20px, 6vw, 64px);
+    right: 84px;
+    width: auto;
+    min-height: 0;
+    align-items: center;
+  }
+  .opening-chapter h1 {
+    font-size: clamp(40px, min(12vw, 6.4svh), 54px);
+    text-wrap: balance;
+  }
+  .chapter h2 {
+    font-size: clamp(34px, min(10vw, 5.8svh), 46px);
+    text-wrap: balance;
+  }
+  .opening-chapter p {
+    font-size: 17px;
+  }
+  /* Rodapé livre do trilho de capítulos. */
+  .story-bottom {
+    left: clamp(20px, 6vw, 64px);
+    right: 84px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .cinematic-pin {
+    /* Header mobile de 64px a partir de max(12px, safe-area). */
+    --story-band-top: max(88px, calc(72px + env(safe-area-inset-top, 0px)));
   }
 }
 
@@ -1411,6 +1508,24 @@ html.splash-loading {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) and (prefers-reduced-transparency: reduce),
+  (max-width: 900px) and (orientation: portrait) and (prefers-contrast: more) {
+  .story-wash {
+    background: linear-gradient(
+      to bottom,
+      rgba(253, 244, 222, 0.72) 0,
+      rgba(253, 244, 222, 0.97) 34%,
+      rgb(253, 244, 222) 58%
+    );
+  }
+  .story-wash-final {
+    background: linear-gradient(
+      to bottom,
+      rgba(253, 243, 228, 0.72) 0,
+      rgb(253, 243, 228) 42%
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {

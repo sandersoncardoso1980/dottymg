@@ -89,7 +89,11 @@ export function CinematicStory() {
           <img
             className="story-poster"
             src={failed ? dottyFallbackUrl : dottyPosterUrl}
-            alt="Sorvete da sequência visual Dotty"
+            alt={
+              failed
+                ? 'Taça de sorvete finalizada com calda de caramelo, granulado e canudinho'
+                : 'Bolas de sorvete caindo na taça'
+            }
           />
           {!failed && (
             <video
@@ -101,11 +105,12 @@ export function CinematicStory() {
               playsInline
               poster={dottyPosterUrl}
               onError={() => setFailed(true)}
-              aria-label="Leite se transforma em uma casquinha de sorvete, finalizada com chocolate; sequência controlada pela rolagem"
+              aria-label="Bolas de sorvete caem em uma taça, recebem calda de caramelo, granulado e um canudinho; sequência controlada pela rolagem"
             />
           )}
         </div>
         <div className="story-wash" aria-hidden="true" />
+        <div className="story-wash-final" aria-hidden="true" />
         <div className="chapter-copy">
           <div className="chapter chapter-0 opening-chapter">
             <span className="eyebrow chapter-pill">
