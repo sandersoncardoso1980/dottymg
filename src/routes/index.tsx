@@ -3,7 +3,10 @@ import { ArrowUpRight, Heart, IceCreamCone, Instagram, MapPin, Menu, Popsicle, S
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CinematicStory } from '@/components/dotty/cinematic-story';
-import { Gallery } from '@/components/dotty/gallery';
+import { ScrollChapter } from '@/components/dotty/chapter';
+import { ChapterRail } from '@/components/dotty/chapter-rail';
+import { Splash } from '@/components/dotty/splash';
+import { dottyFlavorPhotos, dottyGalleryPhotos, dottyInteriorPhoto } from '@/lib/dotty-media';
 import { dottyMaps } from '@/lib/dotty-story';
 
 const logo = '/dotty-logo.png';
@@ -53,6 +56,7 @@ function Index() {
 
   return (
     <>
+      <Splash />
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
@@ -90,47 +94,41 @@ function Index() {
         </Button>
       </header>
 
+      <ChapterRail />
+
       <main id="conteudo">
         <CinematicStory />
 
-        <section id="dotty" className="about-section section-wrap">
-          <div className="section-inner about-grid">
-            <div className="about-body">
-              <div className="section-label">
-                <span className="eyebrow">Olá, somos a Dotty.</span>
-              </div>
+        <ScrollChapter
+          id="dotty"
+          ariaLabel="A nossa marca"
+          photos={[dottyInteriorPhoto]}
+          className="scroll-chapter--marca"
+        >
+          {() => (
+            <div className="chapter-card chapter-card--marca" data-chapter-reveal>
+              <span className="eyebrow">Olá, somos a Dotty.</span>
               <h2>
                 Pequenos momentos.
                 <br />
                 <span>Uma felicidade enorme.</span>
               </h2>
-              <div className="about-copy">
-                <p>
-                  Tem dias que pedem uma pausa. Um encontro, uma conversa e aquele sorvete que deixa o momento ainda
-                  melhor.
-                </p>
-                <p>Na Dotty, em Entre Rios de Minas, o convite é simples: venha experimentar o sabor da felicidade.</p>
-                <a
-                  className="text-link"
-                  href="https://www.instagram.com/dotty_mg/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Encontre a gente no Instagram <ArrowUpRight />
-                </a>
-              </div>
+              <p>
+                Tem dias que pedem uma pausa. Um encontro, uma conversa e aquele sorvete que deixa o momento ainda
+                melhor.
+              </p>
+              <p>Na Dotty, em Entre Rios de Minas, o convite é simples: venha experimentar o sabor da felicidade.</p>
+              <a
+                className="text-link"
+                href="https://www.instagram.com/dotty_mg/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Encontre a gente no Instagram <ArrowUpRight aria-hidden="true" />
+              </a>
             </div>
-            <figure className="about-photo">
-              <img
-                src="/dotty-interior.jpeg"
-                alt="Salão da Dotty, com mesas e cadeiras de madeira e luz natural entrando pelas janelas"
-                width={855}
-                height={1184}
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </section>
+          )}
+        </ScrollChapter>
 
         <div className="brand-ribbon-wrap">
           <div className="brand-ribbon" aria-label="Produzidos por nós, com amor e qualidade">
@@ -142,44 +140,90 @@ function Index() {
           </div>
         </div>
 
-        <section id="sabores" className="flavors-section section-wrap">
-          <div className="section-inner">
-            <div className="section-label">
-              <span className="eyebrow">Qual é o seu momento?</span>
-            </div>
-            <div className="flavors-heading">
-              <h2>
-                Um convite
-                <br />
-                ao seu paladar.
-              </h2>
-              <p>
-                Escolha sua próxima pausa.
-                <br />
-                Conheça as opções na nossa loja.
-              </p>
-            </div>
-            <div className="flavor-list" role="list">
-              {categories.map(({ name, Icon }) => (
-                <div className="flavor-card" role="listitem" key={name}>
-                  <span className="flavor-icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <h3>{name}</h3>
+        <ScrollChapter
+          id="sabores"
+          ariaLabel="Para experimentar"
+          photos={dottyFlavorPhotos}
+          className="scroll-chapter--sabores"
+        >
+          {(activeIndex) => (
+            <>
+              <div className="chapter-card chapter-card--head">
+                <span className="eyebrow">Qual é o seu momento?</span>
+                <h2>
+                  Um convite
+                  <br />
+                  ao seu paladar.
+                </h2>
+                <p>
+                  Escolha sua próxima pausa. Conheça as opções na nossa loja.
+                </p>
+                <p className="chapter-note">Imagens ilustrativas.</p>
+                <div className="chapter-card-actions">
+                  <Button asChild variant="dotty">
+                    <a href="#visite">
+                      Visite a Dotty <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
                 </div>
-              ))}
-            </div>
-            <div className="flavors-actions">
-              <Button asChild variant="dotty">
-                <a href="#visite">
-                  Visite a Dotty <ArrowUpRight />
+              </div>
+              <ul className="flavor-list" aria-label="Opções da Dotty">
+                {categories.map(({ name, Icon }, i) => (
+                  <li key={name} className={i === activeIndex ? 'is-active' : undefined}>
+                    <span className="flavor-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+              <div className="chapter-side">
+                <a
+                  className="text-link"
+                  href="https://www.instagram.com/dotty_mg/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Instagram aria-hidden="true" /> Mais da Dotty no Instagram{' '}
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
-              </Button>
-            </div>
-          </div>
-        </section>
+              </div>
+            </>
+          )}
+        </ScrollChapter>
 
-        <Gallery />
+        <ScrollChapter
+          id="galeria"
+          ariaLabel="Galeria"
+          photos={dottyGalleryPhotos}
+          className="scroll-chapter--galeria"
+        >
+          {(activeIndex) => (
+            <>
+              <div className="chapter-card chapter-card--head">
+                <span className="eyebrow">Momentos Dotty.</span>
+                <h2>
+                  Um gostinho
+                  <br />
+                  de felicidade.
+                </h2>
+                <p className="chapter-note">Imagens ilustrativas.</p>
+              </div>
+              <div className="gallery-captions" aria-hidden="true">
+                {dottyGalleryPhotos.map((photo, i) => (
+                  <span key={photo.src} className={i === activeIndex ? 'is-active' : undefined}>
+                    {photo.caption}
+                  </span>
+                ))}
+              </div>
+              <div className="gallery-dots" aria-hidden="true">
+                {dottyGalleryPhotos.map((photo, i) => (
+                  <span key={photo.src} className={i === activeIndex ? 'is-active' : undefined} />
+                ))}
+              </div>
+            </>
+          )}
+        </ScrollChapter>
 
         <section id="visite" className="visit-section section-wrap">
           <div className="section-inner">

@@ -61,6 +61,12 @@
   --shadow-card: 0 1px 2px rgba(74, 16, 18, 0.05), 0 12px 28px -18px rgba(74, 16, 18, 0.2);
   --glass: rgba(255, 253, 250, 0.74);
   --glass-border: rgba(255, 255, 255, 0.72);
+  /* Vidro escuro sobre as fotos dos capítulos (mesmo nos dois modos) */
+  --glass-dark: rgba(33, 21, 20, 0.55);
+  --glass-dark-border: rgba(255, 255, 255, 0.22);
+  --on-photo: #fdf6f0;
+  --on-photo-soft: rgba(253, 246, 240, 0.88);
+  --on-photo-accent: #ffc9c0;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light dark;
 }
@@ -511,54 +517,6 @@
   margin-bottom: 16px;
 }
 
-/* Sobre */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(40px, 7vw, 96px);
-  align-items: center;
-}
-.about-body h2 {
-  font-size: clamp(36px, 4vw, 54px);
-  line-height: 1.1;
-  font-weight: 700;
-}
-.about-body h2 span {
-  color: var(--ink-2);
-}
-.about-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: 28px;
-  max-width: 520px;
-}
-.about-copy p {
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 16px;
-  color: var(--ink-2);
-}
-.about-copy .text-link {
-  margin-top: 12px;
-}
-.about-photo {
-  margin: 0;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  aspect-ratio: 4 / 5;
-  max-height: 600px;
-  width: 100%;
-  background: var(--surface-2);
-}
-.about-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* Faixa da marca (discreta: o vermelho cheio fica só no convite final) */
 .brand-ribbon-wrap {
   padding: 0 5% 8px;
@@ -589,113 +547,6 @@
   color: var(--brand);
   fill: var(--brand);
   stroke-width: 1.75;
-}
-
-/* Sabores */
-.flavors-section {
-  background: var(--surface-2);
-}
-.flavors-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-  margin-bottom: 40px;
-}
-.flavors-heading h2 {
-  font-size: clamp(38px, 4.2vw, 56px);
-  line-height: 1.08;
-  font-weight: 700;
-}
-.flavors-heading p {
-  color: var(--ink-2);
-  font-size: 17px;
-  line-height: 1.65;
-  max-width: 300px;
-}
-.flavor-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.flavor-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  min-height: 200px;
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
-}
-.flavor-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--tint);
-  color: var(--brand-text);
-}
-.flavor-icon svg {
-  width: 28px;
-  height: 28px;
-  stroke-width: 1.75;
-}
-.flavor-card h3 {
-  font-size: clamp(28px, 2.6vw, 34px);
-  font-weight: 700;
-}
-.flavors-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 36px;
-}
-
-/* Galeria */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.gallery-item {
-  margin: 0;
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  aspect-ratio: 4 / 5;
-  background: var(--surface-2);
-}
-.gallery-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.gallery-item figcaption {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.gallery-note {
-  margin-top: 20px;
-  font-size: 14px;
-  color: var(--ink-2);
 }
 
 /* Visite */
@@ -895,6 +746,401 @@
   background: var(--tint);
 }
 
+/* =========================================================
+   Splash de abertura
+   Cobre a página desde o primeiro paint (SSR) enquanto o vídeo
+   e as fotos dos capítulos pré-carregam. Sem JS, a animação
+   splash-autohide a esconde após 8s: nunca bloqueia a página.
+   ========================================================= */
+html.splash-loading {
+  overflow: hidden;
+}
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--background);
+  transition: opacity 0.6s ease, visibility 0.6s;
+  animation: splash-autohide 0.6s ease 8s forwards;
+}
+.splash.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+}
+.splash-bar {
+  width: min(220px, 56vw);
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.splash-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+.splash-pct {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+  min-height: 20px;
+}
+@keyframes splash-autohide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .splash {
+    background: #211514; /* carvão quente, como o restante do modo escuro */
+  }
+}
+
+/* Barra de progresso de leitura (mobile) */
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  display: none;
+}
+.top-progress span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- Trilho de capítulos (camada funcional) ---------- */
+.chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+.chapter-rail button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.chapter-rail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ink-2);
+  opacity: 0.45;
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+.chapter-rail-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+.chapter-rail button:hover .chapter-rail-label,
+.chapter-rail button:focus-visible .chapter-rail-label,
+.chapter-rail button.is-active .chapter-rail-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+.chapter-rail button.is-active .chapter-rail-dot {
+  background: var(--brand);
+  opacity: 1;
+  transform: scale(1.45);
+}
+
+/* =========================================================
+   Capítulos sticky em tela cheia (marca, sabores, galeria)
+   Crossfade de fotos + zoom suave + fases de texto, no mesmo
+   ritmo da prévia aprovada. Vidro escuro só nos cartões sobre
+   a foto; o restante do texto usa gradiente de leitura.
+   ========================================================= */
+.scroll-chapter {
+  position: relative;
+  /* Âncora alinha o topo do capítulo à tela, sem o respiro do cabeçalho */
+  scroll-margin-top: -108px;
+}
+.cinematic-story,
+.story-start-anchor {
+  scroll-margin-top: -108px;
+}
+.scroll-chapter--marca {
+  height: 230svh;
+}
+.scroll-chapter--sabores {
+  height: 310svh;
+}
+.scroll-chapter--galeria {
+  height: 370svh;
+}
+.scroll-chapter-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #2b1d1a;
+}
+.chapter-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, transform;
+}
+.chapter-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.chapter-shade-bottom {
+  background: linear-gradient(to top, rgba(24, 12, 10, 0.72), rgba(24, 12, 10, 0.18) 42%, transparent 65%);
+}
+.chapter-shade-top {
+  background: linear-gradient(to bottom, rgba(24, 12, 10, 0.42), transparent 34%);
+}
+.chapter-card {
+  position: absolute;
+  z-index: 5;
+  left: clamp(20px, 5vw, 64px);
+  margin-right: 20px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 24px;
+  background: var(--glass-dark);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  color: var(--on-photo);
+}
+.chapter-card .eyebrow {
+  color: var(--on-photo-accent);
+}
+.chapter-card h2 {
+  font-size: clamp(30px, 4.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 12px 0 16px;
+  color: var(--on-photo);
+}
+.chapter-card h2 span {
+  color: var(--on-photo-soft);
+}
+.chapter-card p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--on-photo-soft);
+}
+.chapter-card p + p {
+  margin-top: 12px;
+}
+.chapter-card .chapter-note {
+  font-size: 13px;
+  margin-top: 14px;
+}
+.chapter-card .text-link {
+  margin-top: 18px;
+  color: var(--on-photo);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--glass-dark-border);
+}
+.chapter-card .text-link svg {
+  color: var(--on-photo-accent);
+}
+.chapter-card .text-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.chapter-card-actions {
+  margin-top: 22px;
+}
+.chapter-card--marca {
+  bottom: calc(9svh + env(safe-area-inset-bottom, 0px));
+  max-width: 580px;
+  will-change: transform;
+}
+.chapter-card--head {
+  top: calc(128px + env(safe-area-inset-top, 0px));
+  max-width: 520px;
+}
+
+/* Sabores: nomes grandes sincronizados ao crossfade */
+.flavor-list {
+  position: absolute;
+  z-index: 5;
+  left: clamp(20px, 5vw, 64px);
+  bottom: calc(8svh + env(safe-area-inset-bottom, 0px));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--on-photo);
+}
+.flavor-list li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 5.6vw, 62px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  opacity: 0.38;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.flavor-list li.is-active {
+  opacity: 1;
+  transform: translateX(10px);
+}
+.flavor-icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-dark);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-dark-border);
+  color: var(--on-photo-accent);
+}
+.flavor-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.75;
+}
+.chapter-side {
+  position: absolute;
+  z-index: 5;
+  right: 92px; /* respiro para o trilho de capítulos */
+  bottom: calc(8svh + env(safe-area-inset-bottom, 0px));
+  text-align: right;
+}
+.chapter-side .text-link {
+  color: var(--on-photo);
+  background: var(--glass-dark);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-color: var(--glass-dark-border);
+}
+.chapter-side .text-link svg {
+  color: var(--on-photo-accent);
+}
+.chapter-side .text-link:hover {
+  background: rgba(33, 21, 20, 0.72);
+}
+
+/* Galeria: legenda grande + pontinhos da foto ativa */
+.gallery-captions {
+  position: absolute;
+  z-index: 5;
+  left: clamp(20px, 5vw, 64px);
+  bottom: calc(9svh + env(safe-area-inset-bottom, 0px));
+  min-height: 1.2em;
+  color: var(--on-photo);
+}
+.gallery-captions span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 7vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.gallery-captions span.is-active {
+  position: relative;
+  opacity: 1;
+  transform: none;
+}
+.gallery-dots {
+  position: absolute;
+  z-index: 5;
+  right: 92px; /* respiro para o trilho de capítulos */
+  bottom: calc(9svh + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 8px;
+}
+.gallery-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+.gallery-dots span.is-active {
+  background: #ffffff;
+  transform: scale(1.4);
+}
+
 @keyframes gentleBounce {
   0%,
   100% {
@@ -906,36 +1152,9 @@
 }
 
 /* ---------- Responsivo (por largura do viewport) ---------- */
-@media (max-width: 1050px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-  .flavor-list {
-    gap: 16px;
-  }
-}
 @media (max-width: 900px) {
-  .about-grid,
   .visit-body {
     grid-template-columns: 1fr;
-  }
-  .about-photo {
-    aspect-ratio: 4 / 3;
-    max-height: none;
-  }
-}
-@media (max-width: 820px) {
-  .flavor-list {
-    grid-template-columns: 1fr;
-  }
-  .flavor-card {
-    min-height: 0;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 24px;
   }
 }
 @media (max-width: 700px) {
@@ -1043,24 +1262,6 @@
   .brand-ribbon span {
     font-size: 17px;
   }
-  .flavors-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .gallery-grid {
-    gap: 12px;
-  }
-  .gallery-item {
-    border-radius: 20px;
-  }
-  .gallery-item figcaption {
-    left: 10px;
-    bottom: 10px;
-    padding: 0 12px;
-    min-height: 32px;
-    font-size: 13px;
-  }
   .map-container iframe {
     height: 260px;
   }
@@ -1084,16 +1285,103 @@
   .back-top {
     margin-left: auto;
   }
+  /* Trilho só com pontinhos + barra de progresso no topo */
+  .top-progress {
+    display: block;
+  }
+  .chapter-rail {
+    right: 8px;
+    padding: 4px;
+  }
+  .chapter-rail-label {
+    display: none;
+  }
+  .scroll-chapter,
+  .cinematic-story,
+  .story-start-anchor {
+    scroll-margin-top: -92px;
+  }
+  .chapter-copy {
+    right: 64px;
+  }
+  .chapter-card {
+    left: 20px;
+    margin-right: 64px;
+    padding: 22px;
+  }
+  .chapter-card h2 {
+    font-size: 28px;
+  }
+  .chapter-card p {
+    font-size: 16px;
+  }
+  .chapter-card--head {
+    top: calc(116px + env(safe-area-inset-top, 0px));
+  }
+  .chapter-card--marca {
+    bottom: calc(6svh + env(safe-area-inset-bottom, 0px));
+  }
+  .flavor-list {
+    left: 20px;
+    bottom: calc(6svh + env(safe-area-inset-bottom, 0px));
+  }
+  .flavor-list li {
+    font-size: 34px;
+    gap: 14px;
+  }
+  .flavor-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .flavor-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .chapter-side,
+  .gallery-dots {
+    display: none;
+  }
+  .gallery-captions {
+    left: 20px;
+    bottom: calc(7svh + env(safe-area-inset-bottom, 0px));
+  }
+  .gallery-captions span {
+    font-size: 40px;
+  }
+  /* Conteúdo sólido também respira do trilho */
+  .section-wrap {
+    padding-right: 64px;
+  }
+  .brand-ribbon-wrap {
+    padding-right: 64px;
+  }
+  .final-cta-wrap {
+    padding-right: 64px;
+  }
+  .site-footer-wrap {
+    padding-right: 64px;
+  }
 }
 
 /* ---------- Preferências de acessibilidade ---------- */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .site-header,
-  .story-bottom {
+  .story-bottom,
+  .chapter-rail,
+  .chapter-rail-label {
     background: var(--surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-color: var(--line);
+  }
+  .chapter-card,
+  .flavor-icon,
+  .chapter-side .text-link {
+    background: rgba(33, 21, 20, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: rgba(255, 255, 255, 0.35);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1118,5 +1406,31 @@
   }
   .cinematic-story[data-ready='true'] .story-poster {
     visibility: visible;
+  }
+  /* Splash e capítulos estáticos, sem espera nem crossfade */
+  .splash {
+    display: none;
+  }
+  .scroll-chapter {
+    height: auto;
+  }
+  .scroll-chapter-pin {
+    position: relative;
+    height: 100svh;
+  }
+  .flavor-list li {
+    opacity: 0.85;
+    transform: none;
+  }
+  .gallery-captions {
+    right: 64px;
+  }
+  .gallery-captions span {
+    position: relative;
+    display: inline-block;
+    margin-right: 22px;
+    font-size: clamp(24px, 5vw, 40px);
+    opacity: 1;
+    transform: none;
   }
 }
