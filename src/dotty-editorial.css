@@ -166,7 +166,8 @@
   }
 
   /* ---------- Scaffold ---------- */
-  .chapter{ position: relative; }
+  /* Reset anti-legado: styles.css define .chapter invisivel (opacity 0) */
+  .chapter{ position: relative; opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   .pin{ position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
   .layer{ position: absolute; inset: 0; will-change: opacity, transform; }
   .layer img{ width: 100%; height: 100%; object-fit: cover; }
