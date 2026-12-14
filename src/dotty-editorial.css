@@ -41,6 +41,7 @@
   h1,h2,h3{ font-family: var(--font-display); margin: 0; font-weight: 600; }
   p{ margin: 0; }
   .eyebrow{
+    display: block; color: inherit;
     font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
     letter-spacing: .34em; text-transform: uppercase;
   }
@@ -94,11 +95,11 @@
     -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
     box-shadow: 0 1px 0 var(--line-dark);
   }
-  .brand{ display: flex; align-items: center; gap: 14px; text-decoration: none; min-height: 48px; }
-  .brand img{ width: 46px; height: 46px; border-radius: 50%; flex: none; }
+  .brand{ display: flex; align-items: center; gap: 14px; text-decoration: none; min-height: 48px; color: inherit; }
+  .brand img{ width: 46px; height: 46px; border-radius: 50%; flex: none; object-fit: cover; background: transparent; }
   .brand .word{ line-height: 1.25; }
-  .brand .word b{ font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: .34em; display: block; }
-  .brand .word span{ font-size: 9px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; opacity: .78; }
+  .brand .word b{ font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: .34em; display: block; color: inherit; }
+  .brand .word span{ font-size: 9px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; opacity: .78; color: inherit; }
   nav.main{ display: flex; gap: 6px; margin-left: auto; }
   nav.main a{
     display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
@@ -187,8 +188,14 @@
   /* Filme da queda em canvas, sem moldura: 120 quadros
      pré-carregados (espresso → creme dentro dos próprios quadros),
      desenhados com interpolação entre quadros vizinhos. */
-  #hero-canvas{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #hero-final{ display: none; }
+  #hero-canvas{ position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Reserva visual: sundae final visível atrás do canvas até o filme
+     desenhar o primeiro quadro (o motor esconde ao desenhar). Se o
+     canvas/quadros falharem, a bola e a taça continuam na tela. */
+  #hero-final{
+    position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 72% 50%; display: block;
+  }
   .hero-shade{
     position: absolute; z-index: 2; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, rgb(34 16 9 / .5), transparent 20%),
@@ -203,6 +210,7 @@
   .hero-phase .eyebrow{ color: var(--rose); }
   .hero-phase{ max-width: 720px; }
   .hero-phase h1{
+    color: var(--cream);
     font-size: clamp(52px, 6.6vw, 100px); line-height: 1.06; letter-spacing: .01em;
     text-transform: uppercase; margin: 22px 0 24px;
     overflow-wrap: normal; word-break: keep-all; hyphens: none;
@@ -218,7 +226,7 @@
     text-shadow: 0 3px 30px rgb(0 0 0 / .55);
   }
   .mid-phase .eyebrow{ color: #f3c1b8; }
-  .mid-phase h2{ font-size: clamp(40px, 5.4vw, 76px); line-height: 1.07; text-transform: uppercase; margin: 18px 0 18px; }
+  .mid-phase h2{ color: var(--cream); font-size: clamp(40px, 5.4vw, 76px); line-height: 1.07; text-transform: uppercase; margin: 18px 0 18px; }
   .mid-phase h2 em{ font-style: italic; text-transform: none; color: #f3c1b8; }
   .mid-phase p{ font-size: clamp(16px, 1.7vw, 18.5px); line-height: 1.6; color: rgb(244 233 216 / .9); max-width: 38ch; }
   .panel-phase{
@@ -338,7 +346,7 @@
                 linear-gradient(to bottom, rgb(34 16 9 / .58), transparent 38%); }
   .galeria-head{ position: absolute; z-index: 5; left: clamp(20px, 6vw, 96px); top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 56px); color: var(--cream); max-width: 560px; }
   .galeria-head .eyebrow{ color: #ffd9d2; text-shadow: 0 2px 14px rgb(0 0 0 / .65); }
-  .galeria-head h2{ font-size: clamp(38px, 5.4vw, 72px); line-height: 1.06; text-transform: uppercase; margin-top: 16px; text-shadow: 0 3px 30px rgb(0 0 0 / .45); }
+  .galeria-head h2{ color: var(--cream); font-size: clamp(38px, 5.4vw, 72px); line-height: 1.06; text-transform: uppercase; margin-top: 16px; text-shadow: 0 3px 30px rgb(0 0 0 / .45); }
   .galeria-head h2 em{ font-style: italic; text-transform: none; }
   .galeria-caption{ position: absolute; z-index: 5; left: clamp(20px, 6vw, 96px); bottom: calc(9svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); color: var(--cream); }
   .galeria-caption .cap{
@@ -471,7 +479,7 @@
     #hero-pin{ padding-top: calc(var(--header-h) + 30px); }
     /* Sem movimento: o sundae final, estático, tela cheia */
     #hero-canvas{ display: none; }
-    #hero-final{ display: block; width: 100%; height: auto; }
+    #hero-final{ position: relative; inset: auto; display: block; width: 100%; height: auto; }
     .hero-shade{ display: none; }
     .hero-phase{ position: relative; top: auto; left: auto; transform: none !important; padding: 40px clamp(20px, 6vw, 96px) 10px; }
     .mid-phase{ position: relative; top: auto; left: auto; transform: none !important; opacity: 1 !important; padding: 10px clamp(20px, 6vw, 96px); }
